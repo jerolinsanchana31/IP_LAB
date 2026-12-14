@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Registration</title>
+    </head>
+    <body>
+        <h2>Student Registration</h2>
+        <form id="regForm">
+            <input id="name" placeholder="Full name"><br><br>
+            <input id="email" placeholder="Email"><br><br>
+            <input id="mobile" placeholder="10-digit mobile"><br><br>
+            <input id="password" type="password" placeholder="Password"><br><br>
+            <button type="submit">Register</button>
+        </form>
+        <p id="message"></p>
+        <script> 
+        document.getElementById("regForm").addEventListener("submit", function(e) { 
+            e.preventDefault(); 
+            const name = document.getElementById("name").value.trim(); 
+            const email = document.getElementById("email").value.trim(); 
+            const mobile = document.getElementById("mobile").value.trim(); 
+            const password = document.getElementById("password").value; 
+            let error = ""; 
+            if (name.length < 3) error = "Enter a name with at least 3 characters."; 
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) error = "Enter a valid email."; 
+            else if (!/^[0-9]{10}$/.test(mobile)) error = "Enter a 10-digit mobile number."; 
+            else if (password.length < 8) error = "Password must contain at least 8 characters."; 
+            document.getElementById("message").textContent = error || "Registration details validated successfully."; 
+            }); 
+            </script>
+    </body>
+</html>
