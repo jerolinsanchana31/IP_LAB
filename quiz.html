@@ -1,0 +1,33 @@
+<!DOCTYPE html> 
+<html lang="en"><head><meta charset="UTF-8"><title>Online 
+Quiz</title></head> 
+<body> 
+<h2>Internet Programming Quiz</h2> 
+<form id="quiz"> 
+<p>1. Which language structures a web page?</p> 
+<label><input type="radio" name="q1" value="a"> CSS</label> 
+<label><input type="radio" name="q1" value="b"> HTML</label> 
+<label><input type="radio" name="q1" value="c"> SQL</label> 
+<p>2. Which language adds interactivity?</p> 
+<label><input type="radio" name="q2" value="a"> JavaScript</label> 
+<label><input type="radio" name="q2" value="b"> HTML</label> 
+<label><input type="radio" name="q2" value="c"> XML</label> 
+<p>3. Which tag links an external CSS file?</p> 
+<label><input type="radio" name="q3" value="a"> script</label> 
+<label><input type="radio" name="q3" value="b"> style</label> 
+<label><input type="radio" name="q3" value="c"> link</label> 
+<br><br><button type="button" onclick="checkQuiz()">Submit</button> 
+</form> 
+<h3 id="result"></h3> 
+<script>
+    function checkQuiz() { 
+const answers = {q1:"b", q2:"a", q3:"c"}; 
+let score = 0; 
+for (const q in answers) { 
+const selected = document.querySelector('input[name="' + q + '"]:checked'); 
+if (selected && selected.value === answers[q]) score++; 
+} 
+document.getElementById("result").textContent = 
+"Your score: " + score + " / 3"; 
+} 
+</script></body></html> 
