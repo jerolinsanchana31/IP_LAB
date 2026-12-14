@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Shopping Cart</title>
+    </head>
+    <body>
+        <h2>Shopping Cart</h2>
+        <table border="1" cellpadding="8">
+                <tr>
+                <th>Product</th>
+                <th>Price(₹)</th>
+                <th>Quantity</th>
+            </tr>
+            <tr>
+                <td>Keyboard</td>
+                <td class="price">700</td>
+                <td><input class="qty" type="number" min="0" value="1"></td>
+            </tr>
+            <tr>
+                <td>Mouse</td>
+                <td class="price">400</td>
+                <td><input class="qty" type="number" min="0" value="2"></td>
+            </tr>
+            <tr>
+                <td>Headset</td>
+                <td class="price">900</td>
+                <td><input class="qty" type="number" min="0" value="1"</td>
+            </tr>
+        </table>
+        <button onclick="calculate()">Calculate Bill</button>
+        <h3 id="bill">Total:₹0</h3>
+        <script>
+            function calculate() {
+                const prices=document.querySelectorAll(".price");
+                const quantities=document.querySelectorAll(".qty");
+                let total=0;
+                prices.forEach((p,i)=> {
+                    const qty=Math.max(0,Number(quantities[i].value)|| 0);
+                    total+=Number(p.textContent)*qty;
+                });
+                document.getElementById("bill").textContent="Total:₹" + total.toFixed(2);
+            }
+        </script>
+    </body>
+</html>
